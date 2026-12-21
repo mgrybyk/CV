@@ -1,0 +1,332 @@
+:root {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: #202b33;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.5;
+  font-synthesis: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: #075985;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  overflow-wrap: anywhere;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #075985;
+  outline-offset: 3px;
+}
+
+.cv-document {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 36px 32px 48px;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.print-button {
+  padding: 6px 15px;
+  color: #fff;
+  background: #075985;
+  border: 1px solid #075985;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.print-button:hover {
+  background: #0c4a6e;
+}
+
+.cv-header {
+  padding-bottom: 15px;
+  border-bottom: 2px solid #075985;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl {
+  margin: 0;
+}
+
+h1 {
+  color: #0c4a6e;
+  font-size: 2.15rem;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.contact-list,
+.project-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: 0.9rem;
+}
+
+.cv-section {
+  margin-top: 23px;
+}
+
+.section-heading {
+  color: #0c4a6e;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  font-weight: 700;
+  border-bottom: 1px solid #c7d2da;
+  padding-bottom: 5px;
+  margin-bottom: 9px;
+}
+
+p + p {
+  margin-top: 6px;
+}
+
+.summary-lead {
+  font-weight: 650;
+}
+
+.skills-list div {
+  margin: 2px 0;
+}
+
+.skills-list dt,
+.skills-list dd {
+  display: inline;
+  margin: 0;
+}
+
+.skills-list dt {
+  font-weight: 600;
+  margin-right: 0.4em;
+}
+
+.cv-record {
+  margin-bottom: 15px;
+}
+
+.cv-record:last-child {
+  margin-bottom: 0;
+}
+
+.cv-record h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+
+.record-role {
+  font-weight: 550;
+}
+
+.record-detail {
+  color: #52616d;
+  font-size: 0.88rem;
+  margin-top: 0;
+  line-height: 1.4;
+}
+
+.cv-record ul:not(.project-links) {
+  padding-inline-start: 19px;
+  margin-top: 5px;
+}
+
+.cv-record li + li {
+  margin-top: 2px;
+}
+
+.cv-record .project-links {
+  margin-top: 4px;
+}
+
+.cv-record .project-links li + li {
+  margin-top: 0;
+}
+
+.older-experience {
+  display: none;
+  margin-top: 15px;
+}
+
+.older-experience.expanded {
+  display: block;
+}
+
+.experience-toggle {
+  color: #075985;
+  background: transparent;
+  border: 0;
+  padding: 5px 0;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.certification {
+  margin-top: 11px;
+  font-size: 0.9rem;
+}
+
+.certification a {
+  margin-inline-start: 0.3em;
+}
+
+@media (max-width: 600px) {
+  .cv-document {
+    padding: 20px 18px 32px;
+  }
+
+  h1 {
+    font-size: 1.85rem;
+  }
+
+  .contact-list {
+    gap: 3px 14px;
+  }
+
+  .cv-section {
+    margin-top: 20px;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 13mm 16mm;
+}
+
+@media print {
+  :root {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11pt;
+    line-height: 1.36;
+    color: #202b33;
+  }
+
+  .cv-document {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .print-button,
+  .experience-toggle {
+    display: none;
+  }
+
+  .cv-header {
+    padding-bottom: 6pt;
+    break-inside: avoid;
+  }
+
+  .header-title {
+    display: block;
+    margin-bottom: 4pt;
+  }
+
+  h1 {
+    font-size: 22pt;
+  }
+
+  .contact-list,
+  .project-links {
+    display: block;
+    font-size: 9.5pt;
+  }
+
+  .contact-list li,
+  .project-links li {
+    display: inline;
+  }
+
+  .contact-list li + li::before,
+  .project-links li + li::before {
+    content: ' · ';
+  }
+
+  .cv-section {
+    margin-top: 11pt;
+  }
+
+  .section-heading {
+    font-size: 12pt;
+    padding-bottom: 2pt;
+    margin-bottom: 5pt;
+    break-after: avoid;
+  }
+
+  .cv-record {
+    margin-bottom: 7pt;
+    break-inside: avoid;
+  }
+
+  .cv-record h3,
+  .record-detail {
+    break-after: avoid;
+  }
+
+  .cv-record h3 {
+    margin-bottom: 1pt;
+  }
+
+  .record-detail {
+    font-size: 9.5pt;
+  }
+
+  .cv-record ul:not(.project-links) {
+    padding-inline-start: 13pt;
+    margin-top: 2pt;
+  }
+
+  .cv-record li + li {
+    margin-top: 1pt;
+  }
+
+  p + p {
+    margin-top: 3pt;
+  }
+
+  .older-experience {
+    display: block;
+    margin-top: 7pt;
+  }
+
+  .certification {
+    margin-top: 6pt;
+    font-size: 9.5pt;
+  }
+}

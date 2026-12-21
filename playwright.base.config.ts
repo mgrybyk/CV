@@ -1,6 +1,7 @@
 import { PlaywrightTestConfig } from '@playwright/test'
 
-const baseURL = 'http://localhost:5173'
+const port = process.env.PLAYWRIGHT_PORT || '4173'
+const baseURL = `http://127.0.0.1:${port}`
 
 export const playwrightBaseConfig: PlaywrightTestConfig = {
   use: {
@@ -18,10 +19,9 @@ export const playwrightBaseConfig: PlaywrightTestConfig = {
   reporter: [['line']],
   testDir: 'test',
   testMatch: 'override_me',
-  globalTeardown: './test/global-teardown.ts',
   forbidOnly: true,
   webServer: {
-    command: process.env.CI ? 'vite preview --port 5173' : 'vite dev',
+    command: `vite ${process.env.CI ? 'preview' : 'dev'} --host 127.0.0.1 --port ${port} --strictPort`,
     url: baseURL,
     reuseExistingServer: !process.env.CI
   }

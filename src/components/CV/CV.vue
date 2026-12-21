@@ -4,133 +4,96 @@ import CVSection from './CVSection.vue'
 import DecoratedSection from './DecoratedSection.vue'
 import { CVData } from './CVData'
 
-const { email, workingHistoryMain, workingHistoryOld, educationHistory, yearsOfExperience } = CVData
-
+const {
+  name,
+  location,
+  email,
+  contacts,
+  summary,
+  languages,
+  skills,
+  workingHistoryMain,
+  workingHistoryOld,
+  projects,
+  educationHistory,
+  certification
+} = CVData
 const isExpanded = ref(false)
+const print = () => window.print()
 </script>
 
 <template>
-  <CVSection>
-    <template #leftSide>
-      <h1 class="mb-1 mt-1 font-sans">
-        <p v-once class="mb-1 mt-1 text-2xl text-sky-900">Mykola Grybyk</p>
-      </h1>
-    </template>
-    <template #rightSide>
-      <div class="font-serif">
-        <div class="my-3">
-          <span v-once>Amsterdam, Netherlands</span>
-          |
-          <a
-            v-if="email"
-            v-once
-            :href="`mailto:${email}`"
-            target="_blank"
-            class="text-sky-700 no-underline visited:text-sky-700"
-            v-text="email"
-          />
-        </div>
-        <div>
-          <a
-            href="https://www.linkedin.com/in/mykola-grybyk"
-            target="_blank"
-            class="text-sky-800 no-underline visited:text-sky-700"
-            >linkedin.com/in/mykola-grybyk</a
-          >
-          |
-          <a
-            href="https://github.com/mgrybyk"
-            target="_blank"
-            class="text-sky-800 no-underline visited:text-sky-700"
-            >github.com/mgrybyk</a
-          >
-        </div>
-      </div>
-    </template>
-  </CVSection>
+  <header class="cv-header">
+    <div class="header-title">
+      <h1>{{ name }}</h1>
+      <button class="print-button" @click="print">Print</button>
+    </div>
+    <ul class="contact-list" aria-label="Contact information">
+      <li>{{ location }}</li>
+      <li v-if="email">
+        <a :href="`mailto:${email}`">{{ email }}</a>
+      </li>
+      <li v-for="contact in contacts" :key="contact.href">
+        <a :href="contact.href">{{ contact.text }}</a>
+      </li>
+    </ul>
+  </header>
+
   <CVSection section-title="Summary" section-id="summary">
-    <template #rightSide>
-      <p>
-        <strong>Full Stack Engineer</strong> with {{ yearsOfExperience - 4 }}+ years of web
-        development experience.
-      </p>
-      <p>
-        I work mostly with TypeScript, React and Node.js. I started in QA and test automation before
-        moving into frontend and full-stack development, and that testing instinct still influences
-        how I build software.
-      </p>
-      <p>
-        Currently working on LeapSpace at Elsevier, with a focus on frontend and Node.js middleware
-        and regular work across backend services, CI/CD, architecture, and the company design
-        system.
-      </p>
-      <p>Long-time WebdriverIO contributor and member of its Technical Steering Committee.</p>
-      <p><strong>Languages</strong>: English, Ukrainian, Russian.</p>
-      <p>
-        <strong>Tech stack</strong>: TypeScript, React, TanStack Query, Next.js, Node.js,
-        Playwright, Storybook, Vite, AWS, Docker, Kubernetes, GitHub Actions
-      </p>
-    </template>
+    <p
+      v-for="(paragraph, index) in summary"
+      :key="paragraph"
+      :class="{ 'summary-lead': index === 0 }"
+    >
+      {{ paragraph }}
+    </p>
+    <p><strong>Languages:</strong> {{ languages }}</p>
   </CVSection>
-  <DecoratedSection
-    v-for="(item, index) in workingHistoryMain"
-    v-once
-    :key="index"
-    :section-certificationid="index === 0 ? 'experience' : undefined"
-    :section-title="index === 0 ? 'Experience' : undefined"
-    :record-id="`exp-${index}`"
-    :main-title="item.mainTitle"
-    :sub-title="item.subTitle"
-    :sub-strings="item.subStrings"
-    :list="item.list"
-    :tech-stack="item.techStack"
-  />
-  <div class="expand-section" :class="{ expanded: isExpanded }">
+
+  <CVSection section-title="Technical skills" section-id="skills">
+    <dl class="skills-list">
+      <div v-for="skill in skills" :key="skill.label">
+        <dt>{{ skill.label }}:</dt>
+        <dd>{{ skill.technologies }}</dd>
+      </div>
+    </dl>
+  </CVSection>
+
+  <CVSection section-title="Experience" section-id="experience">
     <DecoratedSection
-      v-for="(item, index) in workingHistoryOld"
-      v-once
-      :key="index"
-      :record-id="`exp-2${index}`"
-      :main-title="item.mainTitle"
-      :sub-title="item.subTitle"
-      :sub-strings="item.subStrings"
-      :paragraphs="item.text"
+      v-for="(item, index) in workingHistoryMain"
+      :key="item.mainTitle"
+      v-bind="item"
+      :record-id="`exp-${index}`"
     />
-  </div>
-  <CVSection class="print:hidden">
-    <template #rightSide>
-      <p>
-        <button
-          class="cursor-pointer border-none bg-transparent text-sky-700"
-          aria-label="Toggle show more/less experience records"
-          @click="isExpanded = !isExpanded"
-        >
-          Show {{ isExpanded === true ? 'Less' : 'More...' }}
-        </button>
-      </p>
-    </template>
+    <div id="older-experience" class="older-experience" :class="{ expanded: isExpanded }">
+      <DecoratedSection
+        v-for="(item, index) in workingHistoryOld"
+        :key="item.mainTitle"
+        v-bind="item"
+        :record-id="`exp-2${index}`"
+      />
+    </div>
+    <button
+      class="experience-toggle"
+      :aria-label="isExpanded ? 'Show Less experience records' : 'Show More experience records'"
+      :aria-expanded="isExpanded"
+      aria-controls="older-experience"
+      @click="isExpanded = !isExpanded"
+    >
+      Show {{ isExpanded ? 'Less' : 'More...' }}
+    </button>
   </CVSection>
-  <DecoratedSection
-    v-for="(item, index) in educationHistory"
-    v-once
-    :key="index"
-    :section-id="index === 0 ? 'edu_cert' : undefined"
-    :section-title="index === 0 ? 'Education' : undefined"
-    :main-title="item.mainTitle"
-    :sub-title="item.subTitle"
-    :sub-strings="item.subStrings"
-    :link="item.link"
-  />
+
+  <CVSection section-title="Open source and personal projects" section-id="projects">
+    <DecoratedSection v-for="project in projects" :key="project.mainTitle" v-bind="project" />
+  </CVSection>
+
+  <CVSection section-title="Education and certification" section-id="edu_cert">
+    <DecoratedSection v-for="item in educationHistory" :key="item.mainTitle" v-bind="item" />
+    <p class="certification">
+      {{ certification.name }} ({{ certification.date }})
+      <a :href="certification.link.href">{{ certification.link.text }}</a>
+    </p>
+  </CVSection>
 </template>
-
-<style scoped>
-.expand-section {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.2s ease-out;
-}
-
-.expand-section.expanded {
-  max-height: inherit;
-}
-</style>

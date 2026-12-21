@@ -30,8 +30,6 @@ export default withVueTs(
       'dist',
       'node_modules',
       '.git',
-      'lh-scores',
-      'lighthouse',
       'report',
       'test-results',
       'allure-results',

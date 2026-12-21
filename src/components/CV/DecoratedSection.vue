@@ -1,68 +1,32 @@
 <script setup lang="ts">
-import CVSection from './CVSection.vue'
 defineProps<{
-  sectionTitle?: string
-  sectionId?: string
   recordId?: string
   mainTitle: string
   subTitle?: string
-  subStrings: Array<string>
-  paragraphs?: Array<string>
-  list?: Array<string>
-  techStack?: string
-  link?: { text: string; href: string }
+  subStrings?: string[]
+  paragraphs?: string[]
+  list?: string[]
+  links?: { text: string; href: string }[]
 }>()
 </script>
 
 <template>
-  <CVSection :section-title="sectionTitle" :section-id="sectionId">
-    <template #rightSide>
-      <div>
-        <h3 class="mb-0 text-lg">
-          <span v-once v-text="mainTitle" />
-          <span v-if="subTitle" class="group font-normal">
-            / <span v-once v-text="subTitle" />
-            <a
-              v-if="recordId"
-              :id="recordId"
-              :href="`#${recordId}`"
-              class="ml-1 text-sky-700 no-underline opacity-0 group-hover:opacity-100"
-              aria-label="Anchor"
-              >#</a
-            ></span
-          >
-        </h3>
-      </div>
-      <p
-        v-for="(item, index) in subStrings"
-        v-once
-        :key="index"
-        class="mb-0 mt-0 text-sm text-gray-600 leading-4"
-        v-text="item"
-      />
-      <div v-if="paragraphs">
-        <p v-for="(item, index) in paragraphs" v-once :key="index" v-text="item" />
-      </div>
-      <ul v-if="list">
-        <li v-for="(item, index) in list" v-once :key="index" v-text="item" />
-      </ul>
-      <p v-if="techStack" v-once class="text-sm"><strong>Tech stack</strong>: {{ techStack }}</p>
-      <p>
-        <a
-          v-if="link"
-          v-once
-          class="print:hidden"
-          :href="link.href"
-          target="_blank"
-          v-text="link.text"
-        />
-      </p>
-    </template>
-  </CVSection>
+  <article :id="recordId" class="cv-record">
+    <h3>
+      {{ mainTitle
+      }}<template v-if="subTitle">
+        <span class="record-role"> / {{ subTitle }}</span></template
+      >
+    </h3>
+    <p v-for="item in subStrings" :key="item" class="record-detail">{{ item }}</p>
+    <p v-for="paragraph in paragraphs" :key="paragraph">{{ paragraph }}</p>
+    <ul v-if="list?.length">
+      <li v-for="item in list" :key="item">{{ item }}</li>
+    </ul>
+    <ul v-if="links?.length" class="project-links">
+      <li v-for="link in links" :key="link.href">
+        <a :href="link.href">{{ link.text }}</a>
+      </li>
+    </ul>
+  </article>
 </template>
-
-<style scoped>
-ul {
-  padding-inline-start: 20px;
-}
-</style>

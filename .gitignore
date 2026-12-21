@@ -28,7 +28,6 @@ coverage
 report
 allure-results
 allure-report
-/lighthouse
 test-results
 
 # local screenshots
